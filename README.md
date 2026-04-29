@@ -6,6 +6,8 @@ A Business Intelligence and Data Analytics project focused on transforming raw b
 
 Customer Segmentation and Business Integration is designed to help organizations make data-driven decisions by collecting, processing, analyzing, and visualizing business data. The project demonstrates how Business Intelligence tools can be used to improve operational efficiency, identify trends, and support strategic planning.
 
+
+Website-link: https://bhumikau1605.github.io/CustomerSegemntationAndBusinessIntegration/
 ## 🎯 Objectives
 
 - Collect and organize business data from multiple sources
