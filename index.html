@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Customer Segmentation Insights Studio</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Cabinet+Grotesk:wght@400;500;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+
+</head>
+<body>
+  <header class="hero">
+    <h1>Customer Segmentation Insights Studio</h1>
+    <p>
+      Enter your company profile to generate data-driven customer segments,
+      likely pain points, and strategic business opportunities.
+    </p>
+  </header>
+
+  <main class="layout">
+    <section class="card">
+      <h2>Company Profile</h2>
+      <form id="profileForm">
+        <label>
+          Industry
+          <select id="industry" required>
+            <option value="">Select industry...</option>
+            <option>SaaS</option>
+            <option>E-commerce</option>
+            <option>Healthcare</option>
+            <option>FinTech</option>
+            <option>Education</option>
+            <option>Manufacturing</option>
+            <option>Retail</option>
+          </select>
+        </label>
+
+        <label>
+          Business Model
+          <select id="businessModel" required>
+            <option value="">Select model...</option>
+            <option>B2B</option>
+            <option>B2C</option>
+            <option>B2B2C</option>
+            <option>Marketplace</option>
+          </select>
+        </label>
+
+        <label>
+          Company Stage
+          <select id="stage" required>
+            <option value="">Select stage...</option>
+            <option>Early-stage</option>
+            <option>Growth</option>
+            <option>Scale-up</option>
+            <option>Enterprise</option>
+          </select>
+        </label>
+
+        <label>
+          Annual Revenue (USD)
+          <input id="revenue" type="number" min="0" step="1000" placeholder="e.g. 2500000" required />
+        </label>
+
+        <label>
+          Number of Customers
+          <input id="customers" type="number" min="1" step="1" placeholder="e.g. 12000" required />
+        </label>
+
+        <label>
+          Average Order / Contract Value (USD)
+          <input id="aov" type="number" min="0" step="1" placeholder="e.g. 180" required />
+        </label>
+
+        <label>
+          Primary Goal
+          <select id="goal" required>
+            <option value="">Select goal...</option>
+            <option>Increase retention</option>
+            <option>Improve conversion</option>
+            <option>Expand into new market</option>
+            <option>Raise average customer value</option>
+          </select>
+        </label>
+
+        <button type="submit">Generate Segments & Insights</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Results</h2>
+      <div id="emptyState" class="muted">
+        Fill out the profile form to generate actionable segmentation insights.
+      </div>
+      <div id="results" class="hidden">
+        <h3>Recommended Segments</h3>
+        <div id="segments"></div>
+
+        <h3>Business Insights</h3>
+        <ul id="insights"></ul>
+
+        <h3>Suggested Actions</h3>
+        <ul id="actions"></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <small>
+      Prototype logic combines firmographics, value profile, and growth goals.
+      Customize the rules in <code>app.js</code> for your domain.
+    </small>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
